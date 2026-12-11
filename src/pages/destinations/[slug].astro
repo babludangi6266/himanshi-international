@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Photo from '../../components/sections/Photo.astro';
+import { photo, caption } from '../../data/media.js';
+import EnquiryForm from '../../components/sections/EnquiryForm.astro';
+import { destinations } from '../../data/destinations.js';
+export function getStaticPaths() {
+  return destinations.map((d, i) => ({ params: { slug: d.slug }, props: { d, i } }));
+}
+const { d, i } = Astro.props;
+const crumbs = [['Home', '/'], ['Destinations', '/destinations/'], [d.name, `/destinations/${d.slug}/`]];
+const schema = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, p], n) => ({ '@type': 'ListItem', position: n + 1, name, item: new URL(p, Astro.site).href })) }];
+---
+<Base title={`${d.name} Visa Consultants | Himanshi International`} description={`${d.name} visa guidance: ${d.summary}`} {schema}>
+  <PageHero slug={d.slug} title={`${d.name} visa help`} text={d.intro}>
+    <nav slot="top" class="crumbs" aria-label="Breadcrumb"><a href="/destinations/">Destinations</a><span>/</span><span>{d.name}</span></nav>
+  </PageHero>
+  <section class="section"><div class="wrap cols">
+    <div>
+      <h2>Keep these ready</h2>
+      <ul class="list">{d.prepare.map((p) => <li>{p}</li>)}</ul>
+    </div>
+    <div>
+      <h3>Visa routes we help with</h3>
+      <ul class="tags">{d.visas.map((v) => <li><a href={`?visa=${encodeURIComponent(v)}&country=${encodeURIComponent(d.name)}#enquiry`}>{v}</a></li>)}</ul>
+      <p class="note">Rules change often. We confirm the current requirements from official sources before you apply.</p>
+    </div>
+  </div></section>
+  {[2, 3].some((n) => photo(d.slug, n)) && (
+    <section class="wrap gallery" aria-label={`Photos of ${d.name}`}>
+      {[2, 3].map((n) => photo(d.slug, n) && (
+        <figure><div><Photo slug={d.slug} n={n} sizes="(max-width: 700px) 95vw, 590px" maxWidth={1080} /></div><figcaption>{caption(d.slug, n)}</figcaption></figure>
+      ))}
+    </section>
+  )}
+  <EnquiryForm />
+</Base>
+<script>
+  const s = document.querySelector<HTMLSelectElement>('select[name="country"]');
+  const name = document.querySelector('.crumbs span:last-child')?.textContent;
+  if (s && name && !new URLSearchParams(location.search).get('country')) s.value = name;
+</script>
+<style>
+  .cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem 4rem; align-items: start; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.25rem; padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+  figure div { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; }
+  figcaption { margin-top: .6rem; color: var(--muted); }
+  .list { margin-block: 1.5rem 2.5rem; border-top: 2px solid var(--black); }
+  .list li { padding-block: .9rem; border-bottom: 1px solid var(--line); }
+  .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem 2rem; }
+  .tags a { display: block; padding: .5rem 1rem; border: 1.5px solid var(--violet); border-radius: 999px; text-decoration: none; font-weight: 600; }
+  .tags a:hover { background: var(--violet); color: var(--white); }
+  .note { color: var(--muted); font-size: .95rem; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+</style>

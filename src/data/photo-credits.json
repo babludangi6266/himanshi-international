@@ -1,0 +1,177 @@
+{
+  "canada-1": {
+    "caption": "Toronto waterfront",
+    "author": "Derek Tsang from Kingston, Canada",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toronto_skyline_and_waterfront.jpg"
+  },
+  "canada-3": {
+    "caption": "Downtown Toronto",
+    "author": "Christine Wagner",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toronto_Skyline_September_2014.jpg"
+  },
+  "united-kingdom-2": {
+    "caption": "Westminster, London",
+    "author": "Ackinbj",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_Palace_of_Westminster.jpg"
+  },
+  "united-kingdom-3": {
+    "caption": "Tower Bridge at twilight",
+    "author": "Diliff",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tower_bridge_London_Twilight_-_November_2006.jpg"
+  },
+  "australia-1": {
+    "caption": "Sydney Harbour at dusk",
+    "author": "Benh LIEU SONG (Flickr)",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(2)_2019-06-21.jpg"
+  },
+  "australia-2": {
+    "caption": "Sydney Opera House",
+    "author": "Diliff",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_-_Dec_2008.jpg"
+  },
+  "australia-3": {
+    "caption": "Sydney Harbour",
+    "author": "Gibrate1",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_including_Harbour_bridge_and_Opera_House.jpg"
+  },
+  "united-states-1": {
+    "caption": "Lower Manhattan",
+    "author": "John Cunniff from New York, NY, USA",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge,_Downtown_Manhattan,_and_One_World_Trade_Center,_blue_hour_(20222411585).jpg"
+  },
+  "united-states-2": {
+    "caption": "Statue of Liberty",
+    "author": "William Warby",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Liberty,_NY.jpg"
+  },
+  "united-states-3": {
+    "caption": "Brooklyn Bridge",
+    "author": "Suiseiseki",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_Manhattan.jpg"
+  },
+  "germany-1": {
+    "caption": "Brandenburg Gate, Berlin",
+    "author": "Norbert Nagel",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_01.jpg"
+  },
+  "germany-3": {
+    "caption": "Pariser Platz, Berlin",
+    "author": "Photograph by Mike Peel (www.mikepeel.net).",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brandenburg_Gate,_Berlin.jpg"
+  },
+  "new-zealand-1": {
+    "caption": "Auckland skyline",
+    "author": "elpinto007",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Auckland_skyline_-_May_2024_(2).jpg"
+  },
+  "new-zealand-3": {
+    "caption": "Fiordland",
+    "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Milford_Sound_New_Zealand._(14848990805).jpg"
+  },
+  "singapore-2": {
+    "caption": "Merlion and Marina Bay",
+    "author": "mroach from Malmö, Sweden.",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Merlion-MarinaBaySands-Singapore-20100519.jpg"
+  },
+  "singapore-3": {
+    "caption": "Marina Bay Sands",
+    "author": "Ank Kumar",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_view_from_Merlion_Park,_Singapore_(Ank_Kumar)_05.jpg"
+  },
+  "united-arab-emirates-1": {
+    "caption": "Burj Khalifa, Dubai",
+    "author": "Tim Reckmann from Hamm, Deutschland",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dubai_Skyline_mit_Burj_Khalifa_(18241030269).jpg"
+  },
+  "canada-2": {
+    "caption": "Moraine Lake, Banff",
+    "author": "Florian Fuchs",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Moraine-Banff_National_Park.jpg"
+  },
+  "united-kingdom-1": {
+    "caption": "Tower Bridge, London",
+    "author": "The Cosmonaut",
+    "licence": "CC BY-SA 2.5 ca",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_golden_hour.jpg"
+  },
+  "germany-2": {
+    "caption": "Neuschwanstein Castle, Bavaria",
+    "author": "Ximonic, Simo Räsänen (post-processing) &amp; Tauno Räsänen (photograph)",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Neuschwanstein_Castle_from_Marienbr%C3%BCcke,_2011_May.jpg"
+  },
+  "new-zealand-2": {
+    "caption": "Queenstown, Lake Wakatipu",
+    "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Queenstown._Lake_Wakatipu._(50854629786).jpg"
+  },
+  "united-arab-emirates-2": {
+    "caption": "Madinat Jumeirah and Burj Al Arab",
+    "author": "Diego Delso",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Madinat_Jumeirah-Dubai3303.JPG"
+  },
+  "united-arab-emirates-3": {
+    "caption": "Dubai Marina",
+    "author": "Khanshahab06",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dubai_Marina_Skyline_93.jpg"
+  },
+  "singapore-1": {
+    "caption": "Gardens by the Bay",
+    "author": "Diego Delso",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gardens_by_the_Bay,_Marina_Bay,_Singapur,_2023-08-19,_DD_26-28_HDR.jpg"
+  },
+  "plane-1": {
+    "caption": "Aircraft wing at sunset",
+    "author": "Raffaello Tesi aka Rutja76",
+    "licence": "CC BY 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Plane_wing_at_sunset.jpg"
+  }
+}

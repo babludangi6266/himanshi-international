@@ -1,0 +1,45 @@
+{
+  "plane": [
+    ["Plane wing at sunset.jpg", "Aircraft wing at sunset"]
+  ],
+  "canada": [
+    ["Toronto skyline and waterfront.jpg", "Toronto waterfront", "22% 50%"],
+    ["Lake Moraine-Banff National Park.jpg", "Moraine Lake, Banff", "50% 45%"],
+    ["Toronto Skyline September 2014.jpg", "Downtown Toronto", "32% 50%"]
+  ],
+  "united-kingdom": [
+    ["Tower Bridge golden hour.jpg", "Tower Bridge, London", "50% 48%"],
+    ["Elizabeth Tower and Palace of Westminster.jpg", "Westminster, London", "20% 35%"],
+    ["Tower bridge London Twilight - November 2006.jpg", "Tower Bridge at twilight", "50% 50%"]
+  ],
+  "australia": [
+    ["Sydney Opera House and Harbour Bridge Dusk (2) 2019-06-21.jpg", "Sydney Harbour at dusk", "38% 55%"],
+    ["Sydney Opera House - Dec 2008.jpg", "Sydney Opera House", "48% 55%"],
+    ["Sydney Harbour including Harbour bridge and Opera House.jpg", "Sydney Harbour", "50% 50%"]
+  ],
+  "united-states": [
+    ["Brooklyn Bridge, Downtown Manhattan, and One World Trade Center, blue hour (20222411585).jpg", "Lower Manhattan", "58% 45%"],
+    ["Statue of Liberty, NY.jpg", "Statue of Liberty", "49% 35%"],
+    ["Brooklyn Bridge Manhattan.jpg", "Brooklyn Bridge", "46% 45%"]
+  ],
+  "germany": [
+    ["Brandenburg Gate - Brandenburger Tor - Berlin - Germany - 01.jpg", "Brandenburg Gate, Berlin", "50% 45%"],
+    ["Neuschwanstein Castle from Marienbrücke, 2011 May.jpg", "Neuschwanstein Castle, Bavaria", "42% 45%"],
+    ["Brandenburg Gate, Berlin.jpg", "Pariser Platz, Berlin", "50% 45%"]
+  ],
+  "new-zealand": [
+    ["Auckland skyline - May 2024 (2).jpg", "Auckland skyline", "50% 45%"],
+    ["Queenstown. Lake Wakatipu. (50854629786).jpg", "Queenstown, Lake Wakatipu", "45% 50%"],
+    ["Milford Sound New Zealand. (14848990805).jpg", "Milford Sound, Fiordland", "42% 48%"]
+  ],
+  "united-arab-emirates": [
+    ["Dubai Skyline mit Burj Khalifa (18241030269).jpg", "Burj Khalifa, Dubai", "54% 40%"],
+    ["Madinat Jumeirah-Dubai3303.JPG", "Madinat Jumeirah and Burj Al Arab", "65% 45%"],
+    ["Dubai Marina Skyline 93.jpg", "Dubai Marina", "58% 50%"]
+  ],
+  "singapore": [
+    ["Gardens by the Bay, Marina Bay, Singapur, 2023-08-19, DD 26-28 HDR.jpg", "Gardens by the Bay", "45% 45%"],
+    ["Merlion-MarinaBaySands-Singapore-20100519.jpg", "Merlion and Marina Bay", "62% 45%"],
+    ["Marina Bay Sands view from Merlion Park, Singapore (Ank Kumar) 05.jpg", "Marina Bay Sands", "42% 50%"]
+  ]
+}

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import VisaList from '../components/sections/VisaList.astro';
+import Process from '../components/sections/Process.astro';
+import Faq from '../components/sections/Faq.astro';
+---
+<Base title="Visa Services: Student, Work, Tourist, Family and PR | Himanshi International" description="Student, work, tourist, business, family and permanent residency visa assistance with eligibility checks and document review.">
+  <PageHero slug="united-kingdom" n={3} title="Visa services" text="From the first eligibility check to the day the decision arrives." />
+  <section class="section"><div class="wrap"><h2 class="sr">Visa types</h2><VisaList /></div></section>
+  <Process />
+  <Faq />
+</Base>

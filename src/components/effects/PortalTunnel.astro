@@ -1,0 +1,71 @@
+---
+import Photo from '../sections/Photo.astro';
+import Art from '../sections/Art.astro';
+import word from '../../data/portalWord.js';
+import { destinations } from '../../data/destinations.js';
+import { waLink } from '../../config/site.js';
+// x / y = offset from centre as a share of the screen, r = tilt towards the middle
+const spots = [[-.18, -.05, '16deg'], [.18, .06, '-16deg'], [-.15, .14, '14deg'], [.16, -.14, '-14deg']];
+const rect = `M${word.box.x - 100} ${word.box.y - 100}h${word.box.w + 200}v${word.box.h + 200}h${-word.box.w - 200}z`;
+---
+<section class="portal" data-portal aria-label="Introduction">
+  <div class="stage">
+    <div class="sky" data-sky><Photo slug="australia" alt="" pos="50% 55%" maxWidth={1440} priority /></div>
+    <ul class="tunnel">
+      {destinations.map((d, i) => (
+        <li data-frame style={`--x:${spots[i % 4][0]};--y:${spots[i % 4][1]};--r:${spots[i % 4][2]}`}>
+          <a href={`/destinations/${d.slug}/`}><Art dest={d} tone={i % 2} sizes="(max-width: 700px) 60vw, 380px" /></a>
+        </li>
+      ))}
+    </ul>
+    <div class="outro" data-outro><h2>Where do you want to go?</h2><a class="btn" href="#enquiry">Send an enquiry</a></div>
+    <svg class="mask" data-mask aria-hidden="true" viewBox={`${word.box.x - 100} ${word.box.y - 100} ${word.box.w + 200} ${word.box.h + 200}`}>
+      <path fill="#fff" fill-rule="evenodd" d={rect + word.d} />
+    </svg>
+    <div class="intro wrap" data-intro>
+      <h1>Visa consultants for study, work and travel abroad</h1>
+      <div class="side">
+        <p>Himanshi International checks your eligibility, prepares your documents and stays with you until the decision.</p>
+        <div class="actions">
+          <a class="btn" href="#enquiry">Send an enquiry</a>
+          <a class="btn btn-line" href={waLink()} target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import '../../scripts/portal.js';
+</script>
+<style>
+  /* Without JavaScript or with reduced motion: a plain hero and a grid. */
+  .portal { background: var(--black); }
+  .sky { display: none; position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 50%, #3a0840, var(--black) 65%); }
+  .is-live .sky { display: block; }
+  .stage { display: flex; flex-direction: column; }
+  .intro { order: -1; display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem 3rem; align-items: end; padding-block: clamp(2rem, 5vh, 4rem) 1rem; }
+  .intro h1 { font-size: clamp(2.2rem, min(5vw, 8.5vh), 4.4rem); }
+  .actions { margin-top: 1.25rem; }
+  .intro, .mask { background: var(--white); }
+  .portal:not(.is-live) .intro { width: 100%; padding-inline: max(1.25rem, (100% - 1180px) / 2); padding-bottom: 2rem; }
+  .mask { order: -1; width: 100%; height: auto; max-height: 45vh; background: var(--black); display: block; }
+  .tunnel { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; padding: 1.25rem; }
+  .tunnel li { aspect-ratio: 4 / 5; }
+  .tunnel a { display: block; height: 100%; text-decoration: none; }
+  .outro { color: var(--white); text-align: center; padding: 2rem 1rem 4rem; display: grid; justify-items: center; gap: 1.5rem; }
+
+  .is-live { height: 520vh; }
+  .is-live .stage { position: sticky; top: 73px; height: calc(100svh - 73px); overflow: hidden; display: block; }
+  .is-live .tunnel { position: absolute; inset: 0; display: block; padding: 0; perspective: 1000px; }
+  .is-live .tunnel li { position: absolute; left: 50%; top: 50%; width: min(380px, 60vw, 52vh); visibility: hidden; will-change: transform, opacity; }
+  .is-live .mask { position: absolute; inset: 0; height: 100%; max-height: none; background: none; pointer-events: none; }
+  .is-live .intro { position: absolute; top: 0; left: 0; right: 0; margin-inline: auto; background: transparent; z-index: 2; }
+  .is-live .outro { position: absolute; inset: 0; align-content: center; visibility: hidden; opacity: 0; z-index: 3; background: #08090bd9; }
+
+  @media (max-width: 800px) {
+    .intro { grid-template-columns: 1fr; gap: .75rem; }
+    .intro p { font-size: 1rem; }
+    .actions { margin-top: 1rem; }
+    .actions .btn { min-height: 46px; padding: .55rem 1rem; font-size: .95rem; }
+  }
+</style>

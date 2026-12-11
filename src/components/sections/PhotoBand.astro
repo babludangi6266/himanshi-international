@@ -1,0 +1,20 @@
+---
+// A row of tall photos, one per destination, that scrolls sideways on small screens.
+import Photo from './Photo.astro';
+import { destinations } from '../../data/destinations.js';
+import { photo, caption } from '../../data/media.js';
+const items = destinations.filter((d) => photo(d.slug, 2)).slice(0, 5);
+---
+{items.length > 0 && <ul>
+  {items.map((d) => <li><a href={`/destinations/${d.slug}/`}>
+    <Photo slug={d.slug} n={2} sizes="(max-width: 800px) 75vw, 24vw" maxWidth={1080} />
+    <span>{caption(d.slug, 2)}</span>
+  </a></li>)}
+</ul>}
+<style>
+  ul { display: flex; gap: 6px; height: clamp(360px, 62vh, 560px); overflow-x: auto; scroll-snap-type: x mandatory; background: var(--black); }
+  li { position: relative; flex: 1 0 min(75vw, 260px); scroll-snap-align: start; overflow: hidden; transition: flex-grow .5s; background: #1b1720; }
+  li:hover, li:focus-within { flex-grow: 2.2; }
+  a { position: relative; display: block; height: 100%; color: var(--white); }
+  span { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 3rem 1.25rem 1.25rem; font: 700 1.15rem var(--display); background: linear-gradient(transparent, #08090be6); }
+</style>

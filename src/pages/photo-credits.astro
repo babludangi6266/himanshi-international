@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import credits from '../data/photo-credits.json';
+---
+<Base title="Photo credits | Himanshi International" description="Authors and licences of the photographs on this website." noindex>
+  <section class="section"><div class="wrap">
+    <h1>Photo credits</h1>
+    <p>Photographs from Wikimedia Commons, resized and cropped to fit the page.</p>
+    <ul>{Object.values(credits).map((c) => <li><a href={c.source}>{c.caption}</a> by {c.author}. {c.licenceUrl ? <a href={c.licenceUrl}>{c.licence}</a> : c.licence}</li>)}</ul>
+  </div></section>
+</Base>
+<style>
+  ul { margin-top: 2rem; } li { padding-block: .6rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+</style>

@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Photo from '../../components/sections/Photo.astro';
+import Art from '../../components/sections/Art.astro';
+import { destinations } from '../../data/destinations.js';
+import { photo } from '../../data/media.js';
+
+const otherRegions = [
+  ['Europe & Schengen', ['France', 'Italy', 'Spain', 'Netherlands', 'Switzerland', 'Austria', 'Poland', 'Malta', 'Hungary']],
+  ['UK, Ireland & Nordics', ['Ireland', 'Sweden', 'Denmark', 'Norway', 'Finland']],
+  ['Asia-Pacific & Middle East', ['Japan', 'South Korea', 'Malaysia', 'Thailand', 'Vietnam', 'Qatar', 'Saudi Arabia', 'Oman']],
+  ['Africa & Americas', ['Mauritius', 'South Africa', 'Brazil', 'Mexico']],
+];
+---
+<Base title="Visa Destinations | Himanshi International" description="Visa help for Canada, UK, Australia, USA, Germany, New Zealand, UAE, Singapore and 30+ destinations worldwide.">
+  <PageHero slug="australia" n={3} title="Destinations" text="Explore our most requested visa routes — plus support for 30+ destinations worldwide." />
+
+  <section class="section">
+    <div class="wrap">
+      <nav class="jump" aria-label="Jump to country">
+        {destinations.map((d) => <a href={`#${d.slug}`}>{d.name}</a>)}
+        <a class="jump-more" href="#more-destinations">+ 30+ more countries</a>
+      </nav>
+
+      <div class="cards">
+        {destinations.map((d, i) => (
+          <article class="card" id={d.slug}>
+            <div class="shots">
+              <div class="main"><Art dest={d} tone={i % 2 ? 2 : 0} sizes="(max-width: 900px) 95vw, 560px" /></div>
+              {[2, 3].map((n) => photo(d.slug, n) && <div class="small"><Photo slug={d.slug} n={n} sizes="(max-width: 900px) 46vw, 280px" maxWidth={1080} /></div>)}
+            </div>
+            <div class="body">
+              <div class="head">
+                <h2>{d.name}</h2>
+                <span class="code">{d.code}</span>
+              </div>
+              <p>{d.intro}</p>
+              <ul class="visas">{d.visas.map((v) => <li>{v}</li>)}</ul>
+              <div class="foot">
+                <a class="btn" href={`/destinations/${d.slug}/`}>See {d.name} visas</a>
+                <a class="link" href={`/contact/?country=${encodeURIComponent(d.name)}#enquiry`}>Enquire</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section mist" id="more-destinations">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>More destinations we cover</h2>
+          <p>These 8 countries are only our most common requests. We also prepare study, work, business and tourist visas for dozens of other countries.</p>
+        </div>
+        <a class="btn" href="/contact/?country=Other%20%2F%20not%20sure#enquiry">Ask about your country</a>
+      </div>
+      <div class="regions">
+        {otherRegions.map(([region, list]) => (
+          <div class="region">
+            <h3>{region}</h3>
+            <ul>{list.map((c) => <li>{c}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+  .jump a { padding: .45rem .95rem; border: 1.5px solid var(--line); border-radius: 999px; font-size: .9rem; font-weight: 600; text-decoration: none; background: var(--white); transition: border-color .2s, background .2s, color .2s; }
+  .jump a:hover { border-color: var(--violet); color: var(--violet); }
+  .jump .jump-more { border-color: var(--violet); color: var(--violet); background: var(--mist); }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--white); scroll-margin-top: 90px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--black); }
+  .main { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  .main :global(.art) { border-radius: 0; }
+  .small { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+
+  .body { display: flex; flex-direction: column; flex: 1; padding: 1.35rem 1.5rem 1.5rem; gap: .85rem; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .head h2 { font-size: clamp(1.45rem, 2.2vw, 1.85rem); }
+  .code { font: 700 .82rem var(--display); letter-spacing: .06em; padding: .22rem .55rem; border-radius: 4px; background: var(--mist); color: var(--violet); }
+  .body p { color: var(--muted); font-size: .97rem; line-height: 1.55; }
+  .visas { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .visas li { border: 1px solid var(--line); background: var(--mist); border-radius: 999px; padding: .25rem .7rem; font-size: .84rem; font-weight: 500; }
+  .foot { margin-top: auto; padding-top: .5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  .foot .btn { min-height: 44px; padding: .6rem 1.25rem; font-size: .95rem; }
+  .link { font-weight: 600; color: var(--violet); text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+
+  .mist { background: var(--mist); border-top: 1px solid var(--line); }
+  .regions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .region { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; }
+  .region h3 { font-size: 1.1rem; margin-bottom: .75rem; color: var(--violet); }
+  .region ul { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .region li { font-size: .88rem; padding: .2rem .6rem; border-radius: 4px; background: var(--mist); }
+
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } .regions { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .regions { grid-template-columns: 1fr; } .body { padding: 1.15rem; } }
+</style>

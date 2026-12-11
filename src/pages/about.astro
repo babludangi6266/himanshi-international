@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+const values = [
+  ['We say what is realistic', 'If your profile does not fit a route, you hear it before paying for tests, translations or fees.'],
+  ['Your documents stay genuine', 'We never arrange or edit false papers. They can lead to refusal and long bans.'],
+  ['Costs are explained first', 'Government fees and our service charge are listed separately before you decide.'],
+  ['You know the status', 'Ask on WhatsApp at any stage and we tell you where your file stands.'],
+];
+---
+<Base title="About Us | Himanshi International" description="Himanshi International is a visa consultancy helping applicants prepare complete, honest applications for study, work and travel abroad.">
+  <PageHero slug="canada" n={2} title="About Himanshi International" text="We are a visa consultancy for people who want to study, work, visit or settle abroad and would like someone careful beside them while they apply." />
+  <section class="section"><div class="wrap">
+    <div class="section-head"><h2>How we work with you</h2></div>
+    <ul>{values.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+    <div class="actions"><a class="btn" href="/contact/#enquiry">Send an enquiry</a></div>
+  </div></section>
+</Base>
+<style>
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; }
+  li { border-top: 3px solid var(--violet); padding-top: 1.25rem; }
+  p { margin-top: .6rem; color: var(--muted); }
+  @media (max-width: 700px) { ul { grid-template-columns: 1fr; } }
+</style>

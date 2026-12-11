@@ -1,0 +1,39 @@
+---
+const links = [['/', 'Home'], ['/destinations/', 'Destinations'], ['/visas/', 'Visa Services'], ['/about/', 'About Us'], ['/contact/', 'Contact']];
+const path = Astro.url.pathname;
+const active = (h) => (h === '/' ? path === '/' : path.startsWith(h));
+---
+<header>
+  <div class="wrap bar">
+    <a href="/" class="logo"><span aria-hidden="true">H</span>Himanshi International</a>
+    <button type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <ul>{links.map(([href, label]) => <li><a {href} aria-current={active(href) ? 'page' : undefined}>{label}</a></li>)}</ul>
+      <a class="btn" href="/contact/#enquiry">Free enquiry</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.querySelector('header button')!;
+  const set = (open: boolean) => { btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Close' : 'Menu'; };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  document.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', (e) => e.key === 'Escape' && set(false));
+</script>
+<style>
+  header { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 1rem; }
+  .logo { display: flex; align-items: center; gap: .65rem; font: 700 1.15rem var(--display); text-decoration: none; letter-spacing: -.02em; }
+  .logo span { display: grid; place-items: center; width: 36px; height: 36px; background: var(--violet); color: var(--white); border-radius: 50% 50% 4px 4px; }
+  nav, ul { display: flex; align-items: center; gap: 1.8rem; }
+  ul a { text-decoration: none; font-weight: 500; font-size: .98rem; padding-block: .4rem; border-bottom: 2px solid transparent; }
+  ul a:hover, ul a[aria-current] { border-color: var(--violet); }
+  button { display: none; font: 600 1rem var(--body); background: none; border: 2px solid var(--black); border-radius: 4px; padding: .45rem .9rem; color: inherit; }
+  @media (max-width: 960px) {
+    button { display: block; }
+    nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; background: var(--white); padding: 1.25rem; border-bottom: 1px solid var(--line); gap: 1rem; }
+    button[aria-expanded='true'] + nav { display: flex; }
+    ul { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  }
+  @media (max-width: 400px) { .logo { font-size: 1rem; } }
+</style>

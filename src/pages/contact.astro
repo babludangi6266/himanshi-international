@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import EnquiryForm from '../components/sections/EnquiryForm.astro';
+import { site, waLink, telLink } from '../config/site.js';
+---
+<Base title="Contact Us | Himanshi International" description="Call, WhatsApp or send an enquiry to Himanshi International visa consultants.">
+  <PageHero slug="singapore" title="Contact us" text={`${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postal}. ${site.hours}.`}>
+    <div class="actions">
+      <a class="btn" href={telLink}>Call {site.phone}</a>
+      <a class="btn btn-line" href={waLink()} target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a class="btn btn-line" href={`mailto:${site.email}`}>Email us</a>
+    </div>
+  </PageHero>
+  <EnquiryForm />
+</Base>

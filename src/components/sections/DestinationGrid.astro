@@ -1,0 +1,44 @@
+---
+import Art from './Art.astro';
+import { destinations } from '../../data/destinations.js';
+const extraCountries = ['Ireland', 'France', 'Italy', 'Spain', 'Netherlands', 'Switzerland', 'Japan', 'South Korea', 'Malaysia', 'Thailand'];
+---
+<ul class="grid">
+  {destinations.map((d, i) => (
+    <li><a href={`/destinations/${d.slug}/`}>
+      <div class="frame"><Art dest={d} tone={[0, 1, 2, 1, 2, 0, 1, 2][i]} sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 280px" /></div>
+      <div class="meta">
+        <div class="chips">
+          {d.visas.slice(0, 2).map((v) => <span>{v}</span>)}
+          {d.visas.length > 2 && <span class="count">+{d.visas.length - 2} more</span>}
+        </div>
+        <p>{d.summary}</p>
+        <span class="go">View routes <span aria-hidden="true">→</span></span>
+      </div>
+    </a></li>
+  ))}
+</ul>
+<div class="more">
+  <div>
+    <h3>And many more destinations worldwide</h3>
+    <p>Beyond our top 8 routes, we assist with 30+ countries including {extraCountries.join(', ')}, and Schengen Europe.</p>
+  </div>
+  <a class="btn" href="/contact/?country=Other%20%2F%20not%20sure#enquiry">Ask about another country</a>
+</div>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem 1.25rem; }
+  li a { text-decoration: none; display: flex; flex-direction: column; height: 100%; }
+  .frame { aspect-ratio: 4 / 5; }
+  .meta { display: flex; flex-direction: column; flex: 1; padding-top: .75rem; gap: .5rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .chips span { font-size: .78rem; font-weight: 600; padding: .2rem .55rem; border-radius: 999px; background: var(--mist); color: var(--black); border: 1px solid var(--line); }
+  .chips .count { color: var(--violet); background: transparent; border-color: transparent; padding-inline: .25rem; }
+  p { font-size: .95rem; line-height: 1.45; color: var(--muted); }
+  .go { margin-top: auto; font-size: .9rem; font-weight: 600; color: var(--violet); }
+  li a:hover .go { text-decoration: underline; }
+  .more { margin-top: 2rem; padding: 1.5rem 1.75rem; border-radius: 8px; background: var(--mist); border: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+  .more h3 { font-size: 1.3rem; }
+  .more p { margin-top: .35rem; max-width: 62ch; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } .more { padding: 1.25rem; } }
+</style>

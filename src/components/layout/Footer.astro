@@ -1,0 +1,89 @@
+---
+import { site, waLink, telLink } from '../../config/site.js';
+import { destinations } from '../../data/destinations.js';
+---
+<footer>
+  <div class="wrap top">
+    <a class="cta-label" href="/contact/#enquiry">Send an enquiry</a>
+    <a class="big-email" href={`mailto:${site.email}`}>
+      <span>{site.email.toUpperCase()}</span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <div class="wrap cols">
+    <address class="info">
+      <a href={telLink}>{site.phone}</a>
+      <a href={waLink()} target="_blank" rel="noopener">WhatsApp chat</a>
+      <p>{site.address.street}, {site.address.city},<br />{site.address.region} {site.address.postal}</p>
+      <p>{site.hours}</p>
+    </address>
+
+    <nav aria-label="Company">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/destinations/">Destinations</a></li>
+        <li><a href="/visas/">Visa Services</a></li>
+        <li><a href="/about/">About Us</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Destinations">
+      <ul>
+        {destinations.slice(0, 6).map((d) => <li><a href={`/destinations/${d.slug}/`}>{d.name}</a></li>)}
+        <li><a href="/destinations/#more-destinations">+ More countries</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap legal">
+    <p>© {new Date().getFullYear()} All rights reserved, {site.name}. <a href="/photo-credits/">Photo credits</a></p>
+    <p>Private visa consultancy, not part of any government or embassy.</p>
+  </div>
+
+  <div class="brand-band" aria-hidden="true">
+    <div class="wrap brand-meta">
+      <span class="brand-sub">International</span>
+      <span class="brand-line"></span>
+      <span class="brand-sub">Visa Consultancy</span>
+    </div>
+    <p class="brand-word">himanshi</p>
+  </div>
+</footer>
+<style>
+  footer { background: var(--black); color: #cfcbd2; padding-top: clamp(2.5rem, 5vw, 4rem); font-size: .92rem; }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; color: var(--white); }
+
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid #26242c; }
+  .cta-label { font-size: .82rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--white); }
+  .big-email { display: inline-flex; align-items: center; gap: .45rem; font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 3.6vw, 3.2rem); letter-spacing: -.02em; color: var(--white); overflow-wrap: anywhere; line-height: 1.1; }
+  .big-email:hover { text-decoration: none; color: #e8b5eb; }
+  .arrow { font-size: .85em; }
+
+  .cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2rem 3rem; padding-block: clamp(2rem, 4vw, 3.25rem); }
+  .info { font-style: normal; display: grid; gap: .4rem; align-content: start; font-size: .86rem; color: #b7b2bc; }
+  .info a { color: var(--white); font-weight: 500; }
+  nav ul { display: grid; gap: .45rem; }
+  nav a { font-size: .84rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #cfcbd2; }
+
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; padding-bottom: clamp(1.5rem, 3vw, 2.25rem); font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: #8c8693; }
+  .legal a { color: #cfcbd2; }
+
+  .brand-band { width: 100%; overflow: hidden; container-type: inline-size; background: linear-gradient(180deg, #8b0092 0%, var(--violet) 38%, #6d0073 100%); color: var(--white); padding-top: clamp(1rem, 2.5vw, 1.75rem); }
+  .brand-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: clamp(.35rem, 1.2vw, .9rem); }
+  .brand-sub { font-family: var(--display); font-size: clamp(.72rem, 1.3vw, .95rem); font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: #f6d5f8; white-space: nowrap; }
+  .brand-line { flex: 1; height: 1px; background: #ffffff40; }
+  .brand-word { max-width: none; width: 100%; text-align: center; font-family: var(--display); font-weight: 800; font-size: clamp(4.2rem, 20.5cqw, 22rem); line-height: .76; letter-spacing: -.055em; white-space: nowrap; user-select: none; color: var(--white); transform: translateY(.04em); }
+
+  @media (max-width: 800px) {
+    .cols { grid-template-columns: 1fr 1fr; }
+    .info { grid-column: 1 / -1; }
+  }
+  @media (max-width: 600px) {
+    .brand-band { padding-bottom: 3.75rem; }
+    .brand-sub:last-child, .brand-line { display: none; }
+    .brand-meta { justify-content: center; }
+  }
+</style>
